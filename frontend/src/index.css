@@ -1,0 +1,283 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: 'Vazirmatn', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+@layer base {
+  :root,
+  html,
+  body {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    font-family: 'Vazirmatn', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    font-feature-settings: "ss01" on, "tnum" on;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.6;
+    overflow: hidden;
+  }
+
+  :root,
+  html.light {
+    color-scheme: light;
+    accent-color: #2563eb;
+    --scrollbar-track: #f1f5f9;
+    --scrollbar-thumb: #94a3b8;
+  }
+
+  html.dark {
+    color-scheme: dark;
+    accent-color: #60a5fa;
+    --scrollbar-track: #0f172a;
+    --scrollbar-thumb: #475569;
+  }
+
+  ::selection {
+    background-color: rgba(37, 99, 235, 0.18);
+    color: #1e3a8a;
+  }
+
+  html.dark ::selection {
+    background-color: rgba(96, 165, 250, 0.28);
+    color: #eff6ff;
+  }
+
+  :where(a:any-link, button, input, select, textarea, summary, [tabindex]):focus-visible {
+    outline: 2px solid #2563eb;
+    outline-offset: 2px;
+  }
+
+  html.dark :where(a:any-link, button, input, select, textarea, summary, [tabindex]):focus-visible {
+    outline-color: #60a5fa;
+  }
+
+  /* فونت انگلیسی مدرن برای کدها، بارنامه‌ها، بچ‌نامبرها، پلاک خودرو و شناسه‌ها */
+  .font-mono,
+  .font-code,
+  code,
+  kbd,
+  samp,
+  pre {
+    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace !important;
+    font-feature-settings: "ss01" off, "tnum" on, "zero" on !important;
+    font-variant-numeric: tabular-nums lining-nums !important;
+    letter-spacing: -0.015em;
+  }
+
+  /* فونت فارسی رسمی برای مقادیر، موجودی‌ها، مبالغ ریالی و آمارهای پیشخوان */
+  .font-stat,
+  .persian-num,
+  .stat-number {
+    font-family: 'Vazirmatn', sans-serif !important;
+    font-feature-settings: "ss01" on, "tnum" on !important;
+    font-variant-numeric: tabular-nums !important;
+  }
+
+  select option {
+    background-color: #ffffff;
+    color: #0f172a;
+  }
+
+  html.dark select option {
+    background-color: #0f172a;
+    color: #f8fafc;
+  }
+}
+
+#app-shell {
+  height: 100dvh;
+  max-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+#app-layout {
+  flex: 1 1 0%;
+  min-height: 0;
+  display: flex;
+  overflow: hidden;
+}
+
+aside#sidebar {
+  height: 100%;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  flex-shrink: 0;
+  overscroll-behavior: contain;
+  scrollbar-gutter: stable;
+  scrollbar-width: thin;
+  scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+  -webkit-overflow-scrolling: touch;
+}
+
+aside#sidebar button {
+  white-space: nowrap;
+}
+
+#main-wrapper {
+  flex: 1 1 0%;
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+main#main-content-area {
+  flex: 1 1 0%;
+  min-height: 0;
+  height: 100%;
+  overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior: contain;
+  scrollbar-gutter: stable;
+  scrollbar-width: thin;
+  scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+  -webkit-overflow-scrolling: touch;
+  padding-bottom: 4rem;
+}
+
+@supports not (scrollbar-color: auto) {
+  aside#sidebar,
+  main#main-content-area {
+    scrollbar-width: auto;
+  }
+
+  ::-webkit-scrollbar {
+    width: 7px;
+    height: 7px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: var(--scrollbar-track);
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: var(--scrollbar-thumb);
+    border-radius: 8px;
+  }
+}
+
+.tab-active {
+  border-bottom: 2.5px solid #2563eb;
+  color: #2563eb;
+  font-weight: 800;
+  background-color: rgba(37, 99, 235, 0.06);
+}
+
+html.dark .tab-active {
+  border-bottom-color: #60a5fa;
+  color: #60a5fa;
+  background-color: rgba(96, 165, 250, 0.12);
+}
+
+.nav-item-active {
+  color: #1d4ed8;
+  background-color: #eff6ff;
+  font-weight: 800;
+}
+
+html.dark .nav-item-active {
+  color: #93c5fd;
+  background-color: rgba(30, 58, 138, 0.45);
+  font-weight: 800;
+}
+
+.step-completed {
+  background-color: #dcfce7;
+  border-color: #16a34a;
+  color: #16a34a;
+}
+
+.step-active {
+  background-color: #16a34a;
+  border-color: #16a34a;
+  color: #ffffff;
+  box-shadow: 0 0 0 4px rgba(22, 163, 74, 0.2);
+}
+
+.step-pending {
+  background-color: #f1f5f9;
+  border-color: #e2e8f0;
+  color: #94a3b8;
+}
+
+html.dark .step-pending {
+  background-color: #1e293b;
+  border-color: #334155;
+  color: #64748b;
+}
+
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-toast-in {
+  animation: toast-in 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+html.theme-switching *,
+html.theme-switching *::before,
+html.theme-switching *::after {
+  transition: none !important;
+}
+
+@media print {
+  html,
+  body,
+  #app-shell,
+  #app-layout,
+  #main-wrapper,
+  main#main-content-area {
+    height: auto !important;
+    max-height: none !important;
+    overflow: visible !important;
+  }
+
+  aside,
+  header,
+  #toast-msg,
+  .no-print {
+    display: none !important;
+  }
+
+  main#main-content-area {
+    padding: 0 !important;
+    background: white !important;
+  }
+
+  body {
+    background: white !important;
+    color: black !important;
+  }
+
+  .print-only-modal-backdrop {
+    position: static !important;
+    background: white !important;
+    backdrop-filter: none !important;
+    padding: 0 !important;
+    display: block !important;
+  }
+
+  .print-only-modal-card {
+    box-shadow: none !important;
+    border: none !important;
+    max-height: none !important;
+    max-width: 100% !important;
+    overflow: visible !important;
+    padding: 0 !important;
+  }
+}
