@@ -1,115 +1,21 @@
-========================================================================
-راهنمای راه‌اندازی و اجرای پروژه Inventra
-(سامانه هوشمند مدیریت انبار و لجستیک بحران مهررایا)
-========================================================================
+# Backend (Django)
+copy backend\.env.example backend\.env
+cd backend
+python -m venv venv
+venv\Scripts\activate
+pip install -r requirements.txt
+python manage.py migrate
+python manage.py seed_data
+python manage.py runserver 127.0.0.1:8000
 
-۱. پیش‌نیازها (Prerequisites)
-------------------------------------------------------------------------
-برای اجرای دستی (بدون داکر):
-- Python 3.10 یا بالاتر
-- Node.js (نسخه 20 یا بالاتر پیشنهاد می‌شود) و npm
-- PostgreSQL (تنظیمات پیش‌فرض روی پورت 5432 و دیتابیس inventra_db)
+# Frontend (React - در ترمینال جدید)
+cd frontend
+npm install
+npm run dev
 
-برای اجرای با داکر:
-- Docker و Docker Compose
+# یا با Docker:
+docker-compose up --build -d
 
-
-۲. تنظیم متغیرهای محیطی (فقط در اجرای دستی)
-------------------------------------------------------------------------
-در پوشه backend یک فایل با نام .env بسازید (می‌توانید از فایل نمونه
-backend/.env.example کپی بگیرید):
-
-  Windows (CMD):
-    copy backend\.env.example backend\.env
-
-  Linux / macOS:
-    cp backend/.env.example backend/.env
-
-سپس مقادیر دیتابیس (DB_NAME، DB_USER، DB_PASSWORD، DB_HOST، DB_PORT)
-و SECRET_KEY را متناسب با سیستم خود در backend/.env تنظیم کنید.
-مطمئن شوید دیتابیس PostgreSQL با نام inventra_db (یا مقدار DB_NAME)
-از قبل ساخته شده و سرویس PostgreSQL در حال اجراست.
-
-
-۳. روش اول: اجرای دستی بک‌اند و فرانت‌اند (پیشنهادی برای توسعه)
-------------------------------------------------------------------------
-الف) راه‌اندازی بک‌اند (Django REST Framework):
-  1. وارد پوشه backend شوید:
-       cd backend
-  2. محیط مجازی بسازید و فعال کنید:
-     - Windows (PowerShell / CMD):
-         python -m venv venv
-         venv\Scripts\activate
-     - Linux / macOS:
-         python3 -m venv venv
-         source venv/bin/activate
-  3. وابستگی‌ها را نصب کنید:
-       pip install -r requirements.txt
-  4. مایگریشن‌های دیتابیس را اجرا کنید:
-       python manage.py migrate
-  5. (اختیاری) بارگذاری داده‌های اولیه و حساب‌های آزمایشی:
-       python manage.py seed_data
-  6. سرور توسعه جنگو را اجرا کنید:
-       python manage.py runserver 127.0.0.1:8000
-
-ب) راه‌اندازی فرانت‌اند (React + Vite):
-  در یک ترمینال جدید:
-  1. وارد پوشه frontend شوید:
-       cd frontend
-  2. وابستگی‌ها را نصب کنید:
-       npm install
-  3. سرور توسعه را اجرا کنید:
-       npm run dev
-
-  فرانت‌اند روی پورت 5173 اجرا می‌شود و درخواست‌های /api را به صورت خودکار
-  به http://127.0.0.1:8000 پروکسی می‌کند (تنظیم‌شده در frontend/vite.config.js).
-
-
-۴. روش دوم: اجرای سریع در ویندوز با فایل‌های bat
-------------------------------------------------------------------------
-اگر از قبل محیط مجازی backend\venv ساخته و پکیج‌ها و دیتابیس را آماده
-کرده باشید، می‌توانید روی فایل زیر در ریشه پروژه دوبار کلیک کنید:
-  - start_all.bat     (اجرای هم‌زمان بک‌اند و فرانت‌اند و باز کردن مرورگر)
-
-یا هر کدام را جداگانه اجرا کنید:
-  - run_backend.bat   (اجرای بک‌اند روی پورت 8000)
-  - run_frontend.bat  (نصب npm در صورت نیاز و اجرای فرانت‌اند روی پورت 5173)
-
-
-۵. روش سوم: اجرا با Docker Compose
-------------------------------------------------------------------------
-در ریشه پروژه دستور زیر را اجرا کنید:
-  docker-compose up --build -d
-
-این دستور سه کانتینر زیر را بالا می‌آورد:
-  - db       (PostgreSQL 17 روی پورت 5432)
-  - backend  (اجرای migrate، seed_data و gunicorn روی پورت 8000)
-  - frontend (بیلد Vite و سرو روی nginx پورت 80)
-
-برای توقف کانتینرها:
-  docker-compose down
-
-
-۶. آدرس‌های دسترسی
-------------------------------------------------------------------------
-در اجرای توسعه (محلی):
-  - رابط کاربری (Frontend):     http://localhost:5173
-  - آدرس پایه API:             http://127.0.0.1:8000/api/
-  - مستندات Swagger (API):     http://127.0.0.1:8000/api/docs/
-  - مستندات ReDoc:             http://127.0.0.1:8000/api/redoc/
-  - پنل ادمین جنگو:            http://127.0.0.1:8000/admin/
-
-در اجرای با Docker:
-  - رابط کاربری (Frontend):     http://localhost
-  - بک‌اند (API / Docs):       http://localhost:8000/api/docs/
-
-
-۷. حساب‌های کاربری پیش‌فرض (پس از اجرای seed_data)
-------------------------------------------------------------------------
-مطابق فایل backend/apps/core/management/commands/seed_data.py:
-  - admin        / admin123   (نقش: manager - مدیر سامانه)
-  - storekeeper  / store123   (نقش: storekeeper - انباردار)
-  - operator     / oper123    (نقش: operator - اپراتور)
-  - auditor      / audit123   (نقش: auditor - حسابرس/ناظر)
-  - finance      / fin123     (نقش: finance - امور مالی)
-========================================================================
+# آدرس‌ها:
+# Frontend: http://localhost:5173
+# API Docs: http://127.0.0.1:8000/api/docs/
